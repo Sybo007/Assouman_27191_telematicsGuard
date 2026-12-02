@@ -1,12 +1,97 @@
+TelematicsGuard — Oracle PL/SQL Fleet Telematics, Driver Safety & Predictive Maintenance System
 
-1,"Bogacz, W., & Krupanek, B. (2021). Telematics in car fleet management. Scientific Journals of the Maritime University of Szczecin, 66(138), 115–121.",Research Paper,https://www.researchgate.net/publication/362686612_Telematics_in_car_fleet_management,"On-board telematics units extract real-time GPS and vehicle sensor data to cut fuel waste, optimize routing, and monitor continuous driving hours for road safety.",Raw telemetry streaming alone lacks automated database-level rules that block dispatch of vehicles with unresolved critical faults or fatigued drivers.
+Student Name: Assouman
 
-2,"Silva Neto, E. da, et al. (2019). OBD-II vehicular data collection and trajectory analysis [Conference paper]. IEEE Xplore.",Research Paper,https://ieeexplore.ieee.org/abstract/document/8891367,Capturing 27 distinct OBD-II parameters across idle and motion modes exposes engine inefficiencies and abnormal operating conditions early.,Most OBD-II data loggers store flat CSV traces without relational normalization (3NF) or transactional audit trails for maintenance accountability.
+Student ID: 27191
 
-3,"Grand View Research. (2025). Commercial vehicle telematics market size, share & trends analysis report by component, by provider, by end-use, by region, and segment forecasts, 2025–2030.",Market Report / Statistic,https://www.grandviewresearch.com/industry-analysis/commercial-vehicle-telematics-market-report,"The global commercial vehicle telematics market reached USD 61.5 billion in 2024 and is projected to grow at a 13.8% CAGR through 2030, driven by fleet tracking and predictive maintenance.",High subscription costs and fragmented third-party portals limit smaller regional fleet operators from enforcing custom database-level compliance rules.
+Course: INSY 8311 — Database Development with PL/SQL
 
-4,Gurtam. (2025). Wialon fleet management & digitalization software platform.,Existing System,https://wialon.com/,"Wialon tracks GPS location, fuel drains, harsh driving penalty scores, and maintenance schedules via customizable dashboards and APIs.","Commercial SaaS platforms keep business rules locked in proprietary cloud layers rather than inside an auditable, organization-owned Oracle PL/SQL core."
+Institution: Adventist University of Central Africa (AUCA)
 
-5,"Alaveti, T. (2024). Vehicle Maintenance Telemetry Data [Data set]. Kaggle.",Dataset,https://www.kaggle.com/datasets/tejalaveti2306/vehicle-maintenance-telemetry-data,"Provides multi-vehicle hourly telemetry logs (vehicle_id, timestamp, odometer_reading, engine/environmental sensors, GPS coordinates, and component failure_type labels for Engine, Brake, and Battery).","Requires relational normalization into vehicles, telematics devices, trips, sensor logs, maintenance tickets, and driver safety scores inside Oracle."
+Project Overview
 
-6,Oracle Corporation. (2021). Oracle Database PL/SQL Packages and Types Reference: DBMS_SCHEDULER. Oracle Help Center.,Technical Source,https://docs.oracle.com/en/database/oracle/oracle-database/21/arpls/DBMS_SCHEDULER.html,DBMS_SCHEDULER automates recurring PL/SQL procedures inside the database engine without relying on external cron jobs or manual operator intervention.,Demonstrates how automated nightly/hourly database jobs can evaluate telemetry anomalies and generate preventive maintenance work orders automatically.
+TelematicsGuard is an Oracle Database-driven fleet telematics, driver safety, and predictive maintenance system. Rather than relying on flat CSV traces or proprietary SaaS cloud layers, TelematicsGuard normalizes vehicle sensor and GPS telemetry into a 3NF relational schema and enforces automated dispatch, safety scoring, and preventive maintenance rules directly inside an auditable Oracle PL/SQL core.
+
+Repository Structure
+
+Telematics guard/
+├── data/
+│   ├── dataset_card.md                                   # Dataset documentation & schema mapping
+│   └── raw/
+│       └── synthetic_telemetry_data-selected-columns.csv # Raw multi-vehicle telemetry dataset
+├── database/
+│   ├── screenshots/                                      # PDB & setup verification screenshots
+│   └── setup/
+│       ├── 01_create_pdb.sql                             # Pluggable Database (PDB) creation
+│       ├── 02_create_user.sql                            # Schema owner & privilege grants
+│       ├── 03_tablespaces.sql                            # Data & index tablespaces
+│       ├── 04_archive_log.sql                            # Archive log mode configuration
+│       └── 05_verify.sql                                 # Environment & object verification
+├── docs/
+│   ├── design/
+│   │   ├── data_dictionary.md                            # Complete table & column specifications
+│   │   ├── erd.drawio                                    # Editable Entity-Relationship Diagram
+│   │   ├── erd.png                                       # Exported ERD image
+│   │   └── normalization.md                              # 1NF -> 2NF -> 3NF normalization proof
+│   ├── presentation/
+│   │   └── TelematicsGuard_ Oracle PL_SQL Fleet Telematics, Driver Safety & Predictive Maintenance System.pptx
+│   ├── proposal/
+│   │   └── Project_Proposal.pdf                          # Phase I project proposal
+│   └── research/
+│       └── research_log.md                               # Literature review & domain gaps
+└── README.md
+
+
+Phase-by-Phase Reference
+
+Phase I: Problem Definition & Proposal
+
+Artifact: docs/proposal/Project_Proposal.pdf & docs/research/research_log.md
+
+Focus: Identified gaps in existing telematics platforms (Bogacz & Krupanek, 2021; Silva Neto et al., 2019; Gurtam Wialon, 2025) and justified enforcing dispatch and maintenance compliance inside Oracle PL/SQL.
+
+Phase II & III: Data Modeling & Normalization
+
+Artifacts: docs/design/erd.png, docs/design/data_dictionary.md, docs/design/normalization.md, data/dataset_card.md
+
+Focus: Normalized raw hourly telemetry (synthetic_telemetry_data-selected-columns.csv) into 3NF relational entities: VEHICLES, TELEMETRY_DEVICES, TRIPS, SENSOR_LOGS, MAINTENANCE_TICKETS, and DRIVER_SAFETY_SCORES.
+
+Phase IV: Database Setup & Physical Implementation
+
+Artifacts: database/setup/01_create_pdb.sql – 05_verify.sql & database/screenshots/
+
+Execution Order:
+
+01_create_pdb.sql — Create and open the dedicated PDB.
+
+02_create_user.sql — Create the application user and grant roles.
+
+03_tablespaces.sql — Provision tablespaces for telemetry and index growth.
+
+04_archive_log.sql — Configure archive logging for recovery.
+
+05_verify.sql — Validate tablespaces, users, and PDB status.
+
+Phase V: PL/SQL Development (Upcoming / Target Structure)
+
+All Phase V business logic will build directly on the Phase IV tables and follow this structure:
+
+plsql/README.md — Answers to the 8 PL/SQL Design Questions.
+
+plsql/procedures/ — Numbered DML procedures (IN, OUT, IN OUT parameters) for vehicle registration, telemetry logging, maintenance scheduling, and alert resolution.
+
+plsql/functions/ — Calculation, validation, and lookup functions (e.g., driver safety score, vehicle dispatch availability, status lookup).
+
+plsql/packages/ — pkg_telematics_mgr (spec & body) grouping related subprograms with private helpers.
+
+plsql/analytics/ — Window-function queries (RANK(), LAG()/LEAD(), running SUM()) for safety rankings, speed/fuel trends, and cumulative maintenance costs.
+
+tests/ & screenshots/ — Normal, boundary/edge, invalid input, and partial-failure ROLLBACK tests with PDB execution evidence.
+
+Getting Started
+
+Clone the repository and navigate to database/setup/.
+
+Connect to Oracle SQL*Plus or SQL Developer as SYSDBA and run scripts 01 through 05 in numerical order.
+
+Review docs/design/erd.png and docs/design/data_dictionary.md before executing or extending Phase V PL/SQL scripts.
