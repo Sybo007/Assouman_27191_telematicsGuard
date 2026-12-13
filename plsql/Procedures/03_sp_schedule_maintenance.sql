@@ -1,6 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 CREATE OR REPLACE PROCEDURE sp_resolve_alert (
     p_in_alert_id IN alerts.alert_id%TYPE,
     p_in_notes    IN alerts.resolution_notes%TYPE
