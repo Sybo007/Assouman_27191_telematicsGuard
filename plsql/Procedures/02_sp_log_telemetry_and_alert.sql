@@ -1,6 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 CREATE OR REPLACE PROCEDURE sp_schedule_maintenance (
     p_in_vehicle_id   IN  maintenance_tickets.vehicle_id%TYPE,
     p_in_issue_type   IN  maintenance_tickets.issue_type%TYPE,
