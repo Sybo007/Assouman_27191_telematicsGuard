@@ -30,7 +30,7 @@ BEGIN
             DBMS_OUTPUT.PUT_LINE('[PASS] Caught Missing Vehicle: ' || SQLERRM);
     END;
 
-    -- 4. Lookup nonexistent Vehicle ID -> Expect 'UNKNOWN'
+   
     DBMS_OUTPUT.PUT_LINE('[PASS] Missing Vehicle Status: ' || fn_get_vehicle_status(99999));
 END;
 /
