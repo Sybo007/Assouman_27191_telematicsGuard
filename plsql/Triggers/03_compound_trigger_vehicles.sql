@@ -1,11 +1,7 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Phase VI: Audit Log Queries & Weekday/Weekend/Holiday Tests
--- ============================================================================
 SET SERVEROUTPUT ON;
 SHOW CON_NAME;
 
--- 1. Test Weekday / Weekend / Holiday function directly
+
 BEGIN
     DBMS_OUTPUT.PUT_LINE('Weekday (Wed 2026-12-02): ' || fn_is_restricted_day(DATE '2026-12-02'));
     DBMS_OUTPUT.PUT_LINE('Weekend (Sat 2026-12-05): ' || fn_is_restricted_day(DATE '2026-12-05'));
@@ -13,7 +9,7 @@ BEGIN
 END;
 /
 
--- 2. Test Live DML on a Weekday (expect ORA-20103 DENIED + logged)
+
 BEGIN
     INSERT INTO vehicles (plate_number, model, manufacture_year, status)
     VALUES ('RAD 888 W', 'Test Truck', 2024, 'ACTIVE');
@@ -39,7 +35,7 @@ EXCEPTION
 END;
 /
 
--- 3. Query AUDIT_LOG to prove DENIED attempts were still saved
+
 SELECT audit_id, db_user, TO_CHAR(action_time, 'YYYY-MM-DD HH24:MI:SS') AS action_time,
        table_name, operation, result, details
 FROM audit_log
