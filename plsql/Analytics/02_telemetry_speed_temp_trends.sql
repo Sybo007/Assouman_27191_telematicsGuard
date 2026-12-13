@@ -1,8 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Business Question: Track cumulative maintenance cost per vehicle over time
---                    to identify aging vehicles exceeding replacement value.
--- ============================================================================
 SELECT
     m.ticket_id,
     m.vehicle_id,
