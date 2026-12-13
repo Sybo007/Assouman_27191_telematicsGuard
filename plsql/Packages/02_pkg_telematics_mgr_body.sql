@@ -1,8 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Business Question: Rank vehicles by total alerts and HIGH-severity alerts
---                    to prioritize safety interventions.
--- ============================================================================
 SELECT
     v.vehicle_id,
     v.plate_number,
