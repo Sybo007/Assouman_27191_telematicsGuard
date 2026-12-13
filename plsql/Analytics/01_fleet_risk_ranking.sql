@@ -1,8 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Business Question: Compare each telemetry reading with the previous reading
---                    for the same vehicle to detect sudden speed/temp spikes.
--- ============================================================================
 SELECT
     t.vehicle_id,
     v.plate_number,
