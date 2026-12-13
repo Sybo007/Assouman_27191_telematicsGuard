@@ -1,6 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 CREATE OR REPLACE FUNCTION fn_calc_vehicle_risk_score (
     p_in_vehicle_id IN vehicles.vehicle_id%TYPE
 ) RETURN NUMBER AS
