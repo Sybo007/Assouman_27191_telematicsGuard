@@ -1,6 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 CREATE OR REPLACE FUNCTION fn_get_vehicle_status (
     p_in_vehicle_id IN vehicles.vehicle_id%TYPE
 ) RETURN vehicles.status%TYPE AS
