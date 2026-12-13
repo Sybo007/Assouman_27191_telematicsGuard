@@ -1,8 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Phase VI - Step 2b: Compound Trigger on VEHICLES
--- ============================================================================
-
 CREATE OR REPLACE TRIGGER trg_vehicles_compound_audit
 FOR INSERT OR UPDATE OR DELETE ON vehicles
 COMPOUND TRIGGER
