@@ -1,8 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Business Question: Retrieve the latest telemetry reading per vehicle for
---                    real-time fleet status monitoring.
--- ============================================================================
 WITH ranked_logs AS (
     SELECT
         t.vehicle_id,
