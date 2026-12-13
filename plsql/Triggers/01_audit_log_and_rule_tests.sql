@@ -1,14 +1,8 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- Phase VI: SQL Trace for Two Different Transactions
--- ============================================================================
-
--- Find where Oracle writes your trace files
 SELECT value AS trace_file_path
 FROM v$diag_info
 WHERE name = 'Default Trace File';
 
--- TRANSACTION 1: Multi-table Join Query (Heavy Read)
+
 ALTER SESSION SET tracefile_identifier = 'TX1_ANALYTICS';
 ALTER SESSION SET sql_trace = TRUE;
 
@@ -22,7 +16,6 @@ ORDER BY total_alerts DESC;
 
 ALTER SESSION SET sql_trace = FALSE;
 
--- TRANSACTION 2: PL/SQL Function Call (Light / Single Check)
 ALTER SESSION SET tracefile_identifier = 'TX2_DML_CHECK';
 ALTER SESSION SET sql_trace = TRUE;
 
