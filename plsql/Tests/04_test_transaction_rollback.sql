@@ -1,6 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 SET SERVEROUTPUT ON;
 
 DECLARE
@@ -13,10 +10,10 @@ BEGIN
 
     SAVEPOINT sp_before_batch;
 
-    -- Step 1: Valid insert
+
     sp_register_vehicle('RAD 777 Z', 'Mitsubishi Fuso', 2023, v_veh_id);
 
-    -- Step 2: Intentional failure (negative estimated cost)
+
     sp_schedule_maintenance(v_veh_id, 'Battery Check', -500, v_veh_id);
 
     COMMIT;
