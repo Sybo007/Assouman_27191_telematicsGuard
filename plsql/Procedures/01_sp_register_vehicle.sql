@@ -1,6 +1,3 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 CREATE OR REPLACE PROCEDURE sp_log_telemetry_and_alert (
     p_in_vehicle_id     IN     telemetry_logs.vehicle_id%TYPE,
     p_in_speed_kmh      IN     telemetry_logs.speed_kmh%TYPE,
@@ -17,16 +14,15 @@ BEGIN
         RAISE e_negative_metric;
     END IF;
 
-    -- Verify vehicle exists
     SELECT status INTO v_status
     FROM vehicles
     WHERE vehicle_id = p_in_vehicle_id;
 
-    -- Insert telemetry log
+   
     INSERT INTO telemetry_logs (vehicle_id, log_timestamp, speed_kmh, engine_temp, odometer_reading)
     VALUES (p_in_vehicle_id, SYSTIMESTAMP, p_in_speed_kmh, p_in_engine_temp, p_in_odometer);
 
-    -- Trigger alert if thresholds are breached
+
     IF p_in_speed_kmh > c_speed_limit OR p_in_engine_temp > c_temp_limit THEN
         INSERT INTO alerts (vehicle_id, alert_type, severity, alert_timestamp, status)
         VALUES (
