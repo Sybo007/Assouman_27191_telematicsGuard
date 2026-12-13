@@ -1,11 +1,6 @@
--- ============================================================================
--- Name: Assouman | Student ID: 27191 | Group: [GROUP] | Project: TelematicsGuard
--- ============================================================================
 CREATE OR REPLACE PACKAGE BODY pkg_telematics_mgr AS
 
-    -- ========================================================================
-    -- PRIVATE HELPER (Hidden from external callers)
-    -- ========================================================================
+
     PROCEDURE sp_internal_create_alert (
         p_in_vehicle_id IN alerts.vehicle_id%TYPE,
         p_in_alert_type IN alerts.alert_type%TYPE,
@@ -16,9 +11,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_telematics_mgr AS
         VALUES (p_in_vehicle_id, p_in_alert_type, p_in_severity, SYSTIMESTAMP, 'OPEN');
     END sp_internal_create_alert;
 
-    -- ========================================================================
-    -- PUBLIC: Ingest Telemetry & Auto-Alert
-    -- ========================================================================
+
     PROCEDURE sp_ingest_telemetry (
         p_in_vehicle_id  IN  telemetry_logs.vehicle_id%TYPE,
         p_in_speed_kmh   IN  telemetry_logs.speed_kmh%TYPE,
@@ -59,9 +52,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_telematics_mgr AS
             RAISE_APPLICATION_ERROR(-20099, 'Package ingest error: ' || SQLERRM);
     END sp_ingest_telemetry;
 
-    -- ========================================================================
-    -- PUBLIC: Bulk Escalate Stale Open Alerts (Explicit Cursor + BULK COLLECT + FORALL)
-    -- ========================================================================
+
     PROCEDURE sp_bulk_escalate_open_alerts (
         p_in_days_old    IN  NUMBER DEFAULT 7,
         p_out_escalated  OUT NUMBER
@@ -97,9 +88,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_telematics_mgr AS
             RAISE_APPLICATION_ERROR(-20099, 'Bulk escalation error: ' || SQLERRM);
     END sp_bulk_escalate_open_alerts;
 
-    -- ========================================================================
-    -- PUBLIC: Fleet Active Vehicle Count
-    -- ========================================================================
+
     FUNCTION fn_get_fleet_active_count RETURN NUMBER IS
         v_count NUMBER := 0;
     BEGIN
